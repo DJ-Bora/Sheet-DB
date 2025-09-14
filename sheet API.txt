@@ -1,0 +1,16 @@
+function doget(req) {
+  var doc = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = doc.getSheetByName('Sheet1');
+  var values = sheet.getDataRange().getValues();
+
+  var output =[];
+  for(var i =0; i<values.length; i++);
+{
+  var row ={};
+  row['industry_name'] = values[i][1];
+  row['variables'] = values[i][4];
+  row['values'] = values[i][5];
+  output.push(row);
+}
+return ContentService.createTextOutput(JSON.stringify({data:output})).setMineType(ContentService.MineType.JSON);
+}
